@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Device Manager{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="sub">A quick look at your school's device inventory.</p>
+<div class="tiles">
+  <a class="tile" href="{{ url_for('students') }}"><div class="n">{{ stats.students }}</div><div class="l">Students</div></a>
+  <a class="tile" href="{{ url_for('teachers') }}"><div class="n">{{ stats.teachers }}</div><div class="l">Teachers</div></a>
+  <a class="tile" href="{{ url_for('devices') }}"><div class="n">{{ stats.devices }}</div><div class="l">Devices</div></a>
+  <a class="tile" href="{{ url_for('assign') }}"><div class="n">{{ stats.checked_out }}</div><div class="l">Checked out</div></a>
+  <a class="tile" href="{{ url_for('assign') }}"><div class="n">{{ stats.available }}</div><div class="l">Available</div></a>
+  <a class="tile" href="{{ url_for('queries') }}"><div class="n">{{ stats.poor }}</div><div class="l">In Poor condition</div></a>
+</div>
+<div class="card">
+  <h2>What would you like to do?</h2>
+  <p class="about">Add people and devices, check devices in and out, or open the Insights page to see the three business queries.</p>
+  <p>
+    <a href="{{ url_for('assign') }}"><button>Assign a device</button></a>
+    <a href="{{ url_for('queries') }}"><button class="ghost">View insights</button></a>
+  </p>
+</div>
+{% endblock %}

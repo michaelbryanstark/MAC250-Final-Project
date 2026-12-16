@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Insights · Device Manager{% endblock %}
+{% block content %}
+<h1>Devices Rundown</h1>
+
+{% for r in results %}
+<section>
+  <h2>{{ loop.index }}. {{ r.name }}</h2>
+  <p class="about">{{ r.about }}</p>
+  {% if r.rows %}
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>{% for c in r.columns %}<th>{{ c }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in r.rows %}
+        <tr>{% for v in row %}<td>{{ '' if v is none else v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No rows returned.</p>
+  {% endif %}
+
+</section>
+{% endfor %}
+{% endblock %}

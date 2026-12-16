@@ -1,0 +1,155 @@
+{
+  "version": "4.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "Teachers",
+        "schemaName": "public",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "name": "Students",
+        "schemaName": "public",
+        "x": 12,
+        "y": 250
+      },
+      {
+        "name": "Devices",
+        "schemaName": "public",
+        "x": 12,
+        "y": 488
+      },
+      {
+        "name": "Teacher_Device_Assignment",
+        "schemaName": "public",
+        "x": 943.9217081850533,
+        "y": 381.8220640569394
+      },
+      {
+        "name": "Student_Device_Assignment",
+        "schemaName": "public",
+        "x": 810.9425809052491,
+        "y": 136.98220640569392
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "deviceId"
+        ],
+        "firstTableName": "Devices",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "deviceId"
+        ],
+        "secondTableName": "Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "teacherId"
+        ],
+        "firstTableName": "Teachers",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "teacherId"
+        ],
+        "secondTableName": "Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "studentId"
+        ],
+        "firstTableName": "Students",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "studentId"
+        ],
+        "secondTableName": "Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "deviceId"
+        ],
+        "firstTableName": "Devices",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "deviceId"
+        ],
+        "secondTableName": "Teacher_Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "teacherId"
+        ],
+        "firstTableName": "Teachers",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "teacherId"
+        ],
+        "secondTableName": "Teacher_Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "deviceId"
+        ],
+        "firstTableName": "Devices",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "deviceId"
+        ],
+        "secondTableName": "Student_Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "studentId"
+        ],
+        "firstTableName": "Students",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "studentId"
+        ],
+        "secondTableName": "Student_Device_Assignment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

@@ -1,0 +1,45 @@
+TABLE Teachers {
+    teacherId int [pk]
+    firstName varchar [not null]
+    lastName varchar [not null]
+    email varchar [not null]
+    createdAt date
+}
+
+TABLE Students {
+    studentId int [pk]
+    firstName varchar [not null]
+    lastName varchar [not null]
+    email varchar [not null]
+    createdAt date
+}
+
+TABLE Devices {
+    deviceId int [pk]
+    deviceName varchar [not null]
+    assetTag varchar [not null]
+    serialNum varchar [not null]
+    location varchar [not null]
+    condition varchar [not null]
+    battery varchar [not null]
+    damage varchar [not null]
+    notes varchar [not null]
+    assignedDate date
+    returnedDate date
+}
+
+Table Teacher_Device_Assignment {
+  assignmentId int [pk]
+  deviceId int [not null, ref: > Devices.deviceId]
+  teacherId int [not null, ref: > Teachers.teacherId]
+  assignedDate date [not null]
+  returnedDate date
+}
+
+Table Student_Device_Assignment {
+  assignmentId int [pk]
+  deviceId int [not null, ref: > Devices.deviceId]
+  studentId int [not null, ref: > Students.studentId]
+  assignedDate date [not null]
+  returnedDate date
+}

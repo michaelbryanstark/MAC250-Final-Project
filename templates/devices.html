@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Devices · Device Manager{% endblock %}
+{% block content %}
+<h1>Devices</h1>
+<p class="sub">{{ rows|length }} devices on record.</p>
+
+<section>
+  <h2>Add a device</h2>
+  <form method="post" class="grid">
+    <div><label for="deviceName">Device name</label><input id="deviceName" name="deviceName" placeholder="Chromebook 14" required></div>
+    <div><label for="assetTag">Asset tag</label><input id="assetTag" name="assetTag" placeholder="CB-009" required></div>
+    <div><label for="serialNum">Serial number</label><input id="serialNum" name="serialNum" placeholder="SN-CB-1009" required></div>
+    <div><label for="location">Location</label><input id="location" name="location" placeholder="Room 101" required></div>
+    <div><label for="condition">Condition</label>
+      <select id="condition" name="condition">
+        {% for c in conditions %}<option {{ 'selected' if c == 'Good' }}>{{ c }}</option>{% endfor %}
+      </select></div>
+    <div><label for="battery">Battery %</label><input id="battery" name="battery" type="number" min="0" max="100" value="100" required></div>
+    <div><label for="damage">Damage</label><input id="damage" name="damage" placeholder="None"></div>
+    <div><label for="notes">Notes</label><input id="notes" name="notes"></div>
+    <div><button type="submit">Add device</button></div>
+  </form>
+</section>
+
+<section>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tag</th><th>Device</th><th>Serial</th><th>Location</th><th>Condition</th><th>Battery</th><th>Damage</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for d in rows %}
+        <tr>
+          <td>{{ d.assetTag }}</td><td>{{ d.deviceName }}</td><td>{{ d.serialNum }}</td><td>{{ d.location }}</td>
+          <td>{% if d.condition == 'Poor' %}<span class="badge poor">Poor</span>{% else %}{{ d.condition }}{% endif %}</td>
+          <td>{{ d.battery }}</td><td>{{ d.damage }}</td>
+          <td>{% if d.holderName %}<span class="badge out">{{ d.holderName }} ({{ d.holderType }})</span>
+              {% else %}<span class="badge ok">Available</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

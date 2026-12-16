@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Device Manager{% endblock %}</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1c2430; --muted:#5d6b7e; --line:#dde2ea; --accent:#1f5f8b; --accent-ink:#fff; --head:#eef2f7;
+          --ok-bg:#e4f5e9; --ok-ink:#1b5e32; --err-bg:#fde7e7; --err-ink:#8a1c1c; --warn-bg:#fff3d6; --warn-ink:#7a5200; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12171d; --card:#1a212a; --ink:#e6ebf1; --muted:#97a3b3; --line:#2b3440; --accent:#6db3e0; --accent-ink:#0d1620; --head:#222b36;
+            --ok-bg:#1c3a27; --ok-ink:#9be0b2; --err-bg:#432121; --err-ink:#f3a3a3; --warn-bg:#44371a; --warn-ink:#f0cf86; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  nav { background:var(--card); border-bottom:1px solid var(--line); }
+  nav .inner { max-width:1000px; margin:0 auto; padding:0 20px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  nav .brand { font-weight:700; margin-right:16px; padding:14px 0; }
+  nav a { color:var(--muted); text-decoration:none; padding:14px 10px; border-bottom:3px solid transparent; }
+  nav a:hover { color:var(--ink); }
+  nav a.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  main { max-width:1000px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { margin:0 0 4px; font-size:1.6rem; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  section, .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:24px; }
+  h2 { margin:0 0 10px; font-size:1.1rem; color:var(--accent); }
+  .about { color:var(--muted); margin:0 0 14px; max-width:75ch; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { background:var(--head); font-weight:600; }
+  .empty { color:var(--muted); margin:0; }
+  form.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; align-items:end; }
+  label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px; }
+  input, select { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; }
+  input:focus, select:focus, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  button { padding:9px 16px; border:0; border-radius:6px; background:var(--accent); color:var(--accent-ink); font:inherit; font-weight:600; cursor:pointer; }
+  button.small { padding:4px 10px; font-size:.85rem; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+  .flash { padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+  .flash.success { background:var(--ok-bg); color:var(--ok-ink); }
+  .flash.error { background:var(--err-bg); color:var(--err-ink); }
+  .flash.warning { background:var(--warn-bg); color:var(--warn-ink); }
+  .badge { display:inline-block; padding:1px 9px; border-radius:99px; font-size:.8rem; font-weight:600; }
+  .badge.ok { background:var(--ok-bg); color:var(--ok-ink); }
+  .badge.out { background:var(--head); color:var(--muted); }
+  .badge.poor { background:var(--err-bg); color:var(--err-ink); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-bottom:24px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; text-decoration:none; color:inherit; }
+  a.tile:hover { border-color:var(--accent); }
+  .tile .n { font-size:2rem; font-weight:700; line-height:1.1; }
+  .tile .l { color:var(--muted); font-size:.9rem; }
+  details { margin-top:14px; }
+  summary { cursor:pointer; color:var(--muted); }
+  pre { background:var(--head); padding:12px; border-radius:8px; overflow-x:auto; font-size:.82rem; }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <span class="brand">Device Manager</span>
+  <a href="{{ url_for('home') }}"      class="{{ 'active' if request.endpoint == 'home' }}">Home</a>
+  <a href="{{ url_for('students') }}"  class="{{ 'active' if request.endpoint == 'students' }}">Students</a>
+  <a href="{{ url_for('teachers') }}"  class="{{ 'active' if request.endpoint == 'teachers' }}">Teachers</a>
+  <a href="{{ url_for('devices') }}"   class="{{ 'active' if request.endpoint == 'devices' }}">Devices</a>
+  <a href="{{ url_for('assign') }}"    class="{{ 'active' if request.endpoint == 'assign' }}">Assign</a>
+  <a href="{{ url_for('queries') }}"   class="{{ 'active' if request.endpoint == 'queries' }}">Insights</a>
+</div></nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

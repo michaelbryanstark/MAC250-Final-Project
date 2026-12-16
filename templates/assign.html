@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Assign · Device Manager{% endblock %}
+{% block content %}
+<h1>Assign devices</h1>
+<p class="sub">{{ free|length }} available · {{ current|length }} checked out.</p>
+
+<section>
+  <h2>New assignment</h2>
+  {% if free %}
+  <form method="post" class="grid">
+    <div><label for="deviceId">Device</label>
+      <select id="deviceId" name="deviceId" required>
+        <option value="" disabled selected>Choose a device…</option>
+        {% for d in free %}
+        <option value="{{ d.deviceId }}">{{ d.assetTag }} · {{ d.deviceName }} ({{ d.condition }}, {{ d.battery }})</option>
+        {% endfor %}
+      </select></div>
+    <div><label for="holder">Assign to</label>
+      <select id="holder" name="holder" required>
+        <option value="" disabled selected>Choose a person…</option>
+        <optgroup label="Students">
+          {% for s in student_list %}<option value="student:{{ s.id }}">{{ s.firstName }} {{ s.lastName }}</option>{% endfor %}
+        </optgroup>
+        <optgroup label="Teachers">
+          {% for t in teacher_list %}<option value="teacher:{{ t.id }}">{{ t.firstName }} {{ t.lastName }}</option>{% endfor %}
+        </optgroup>
+      </select></div>
+    <div><button type="submit">Assign device</button></div>
+  </form>
+  {% else %}
+  <p class="empty">Every device is currently checked out. Return one below or add a new device.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Currently checked out</h2>
+  {% if current %}
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tag</th><th>Device</th><th>Held by</th><th>Since</th><th></th></tr></thead>
+      <tbody>
+        {% for a in current %}
+        <tr>
+          <td>{{ a.assetTag }}</td><td>{{ a.deviceName }}</td>
+          <td>{{ a.holder }} <span class="badge out">{{ a.holderType }}</span></td>
+          <td>{{ a.assignedDate }}</td>
+          <td><form method="post" action="{{ url_for('return_device', kind=a.kind, assignment_id=a.assignmentId) }}">
+                <button class="small ghost" type="submit">Return</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">Nothing is checked out.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Recent returns</h2>
+  {% if history %}
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tag</th><th>Device</th><th>Held by</th><th>Assigned</th><th>Returned</th></tr></thead>
+      <tbody>
+        {% for h in history %}
+        <tr><td>{{ h.assetTag }}</td><td>{{ h.deviceName }}</td>
+            <td>{{ h.holder }} <span class="badge out">{{ h.holderType }}</span></td>
+            <td>{{ h.assignedDate }}</td><td>{{ h.returnedDate }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="empty">No returns yet.</p>{% endif %}
+</section>
+{% endblock %}

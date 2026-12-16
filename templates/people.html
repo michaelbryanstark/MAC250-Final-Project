@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ label }}s · Device Manager{% endblock %}
+{% block content %}
+<h1>{{ label }}s</h1>
+<p class="sub">{{ rows|length }} on record.</p>
+
+<section>
+  <h2>Add a {{ label|lower }}</h2>
+  <form method="post" class="grid">
+    <div><label for="firstName">First name</label><input id="firstName" name="firstName" required></div>
+    <div><label for="lastName">Last name</label><input id="lastName" name="lastName" required></div>
+    <div><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+    <div><button type="submit">Add {{ label|lower }}</button></div>
+  </form>
+</section>
+
+<section>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Added</th><th>Devices held</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr><td>{{ r.id }}</td><td>{{ r.firstName }} {{ r.lastName }}</td><td>{{ r.email }}</td>
+            <td>{{ r.createdAt }}</td><td>{{ r.devicesHeld }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
