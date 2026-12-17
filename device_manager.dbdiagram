@@ -28,14 +28,14 @@
       {
         "name": "Teacher_Device_Assignment",
         "schemaName": "public",
-        "x": 943.9217081850533,
-        "y": 381.8220640569394
+        "x": 752.3049248850449,
+        "y": 445.6943251569421
       },
       {
         "name": "Student_Device_Assignment",
         "schemaName": "public",
-        "x": 810.9425809052491,
-        "y": 136.98220640569392
+        "x": 656.2297706852428,
+        "y": 66.01302740569088
       }
     ],
     "tableGroupCollapseStates": [],
