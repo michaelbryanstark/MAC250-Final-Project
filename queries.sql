@@ -1,5 +1,3 @@
--- Three device-insight queries. app.py reads this file; .
-
 -- name: Students with devices that require service
 -- about: List of devices that are in need of immediate repair or will soon.
 SELECT s.firstName || ' ' || s.lastName AS student,
@@ -21,9 +19,7 @@ ORDER BY CAST(REPLACE(d.battery, '%', '') AS INTEGER) ASC;
 -- name: Device Usage
 -- about: List of all the different devices, how many are checked out, and which ones we might need more of.
 SELECT d.deviceName,
-       COUNT(*) AS totalCheckouts,
-       SUM(CASE WHEN a.holder = 'Student' THEN 1 ELSE 0 END) AS byStudents,
-       SUM(CASE WHEN a.holder = 'Teacher' THEN 1 ELSE 0 END) AS byTeachers,
+       COUNT(*) AS totalDevices,
        SUM(CASE WHEN a.returnedDate IS NULL THEN 1 ELSE 0 END) AS stillOut
 FROM Devices d
 JOIN (SELECT deviceId, assignedDate, returnedDate, 'Student' AS holder
@@ -34,7 +30,7 @@ JOIN (SELECT deviceId, assignedDate, returnedDate, 'Student' AS holder
   ON a.deviceId = d.deviceId
 GROUP BY d.deviceName
 HAVING COUNT(*) >= 2
-ORDER BY totalCheckouts DESC;
+ORDER BY totalDevices DESC;
 
 -- name: Repairs to be completed
 -- about: Devices that currently with IT and are being repaired or are scheduled for repair.
@@ -44,8 +40,9 @@ SELECT d.location,
        SUM(CASE WHEN d.condition = 'Poor'
                  AND d.deviceId NOT IN (SELECT deviceId FROM Student_Device_Assignment WHERE returnedDate IS NULL)
                  AND d.deviceId NOT IN (SELECT deviceId FROM Teacher_Device_Assignment WHERE returnedDate IS NULL)
-                THEN 1 ELSE 0 END) AS idleAwaitingRepair
+                THEN 1 ELSE 0 END) AS AwaitingRepair 
+                --this totals up the devices that need repair and are not assigned to anyone
 FROM Devices d
 GROUP BY d.location
 HAVING SUM(CASE WHEN d.condition = 'Poor' THEN 1 ELSE 0 END) > 0
-ORDER BY idleAwaitingRepair DESC;
+ORDER BY AwaitingRepair DESC;
